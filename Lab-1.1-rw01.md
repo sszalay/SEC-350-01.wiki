@@ -14,7 +14,3 @@
 * GW: 10.0.17.2
 * DNS: same as GW
 * scroll down and press OK and after your should be connected to the internet
-
-
-**fw01 steps:**
-
