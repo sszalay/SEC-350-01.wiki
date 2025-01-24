@@ -15,6 +15,38 @@
 * DNS: same as GW
 * scroll down and press OK and after your should be connected to the internet
 
+**basic routing on fw01**
+* give it 3 new work adapters connected to:
+* 1 --> WAN
+* 2 --> DMZ
+* 3 --> LAN
+* give it a hostname with these commands:
+configure
+* set system host-name fw1-yourname
+* commit
+* save
+* exit
+* if there are any interfaces on dhcp then delete them with these commands:
+* delete interfaces ethernet eth0 address dhcp
+* delete interfaces ethernet eth1 address dhcp 
+* commit
+* save
+* give them both a description with these commands:
+* configure
+* set interfaces ethernet eth0 description SEC350-WAN
+* set interfaces ethernet eth1 description scott-DMZ
+* set interfaces ethernet eth2 description scott-LAN
+* commit
+* save
+* exit 
+* set the ip addresses with this command format:
+* set interfaces ethernet ethX address IPADDRESS/MASK
+* run these commands:
+* set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+* set system name-server 10.0.17.2
+* commit
+* save
+
 **web01**
 * make sure that web01 is cabled to the DMZ
 * login and boot up nmtui
