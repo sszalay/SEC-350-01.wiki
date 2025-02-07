@@ -20,6 +20,14 @@
 * commit
 * save
 * then restart fw01 and mgmt01
-* 
+#### *setting up chrome remote desktop:*
+* on mgmt01 run this command:
+* sudo apt install chrome-remote-desktop
+* gotot set up via SSH press begin and then next
+* press authorize and then copy the command for linux and run it in the terminal
+* from there you can input the pin
+* after restart mgmt01 and close the tab
+* then open crd and connect to mgmt01
+
 
 
