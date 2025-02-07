@@ -29,5 +29,7 @@
 * after restart mgmt01 and close the tab
 * then open crd and connect to mgmt01
 
+### **log organization**
+* 
 
 
