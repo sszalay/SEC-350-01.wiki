@@ -33,6 +33,7 @@
 * go onto log01 and goto this file /etc/rsyslog.conf
 * COMMENT these lines
 <img width="557" alt="Screenshot 2025-02-13 at 4 59 20 PM" src="https://github.com/user-attachments/assets/df99431d-b7ba-4fd6-836a-b2ded3f33600" />
+
 * then goto to this file /etc/rsyslog.d/03-sec350.conf
 * and replace the contents with this https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
 * heres the raw text just in case:
