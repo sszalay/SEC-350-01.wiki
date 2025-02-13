@@ -20,16 +20,67 @@
 * commit
 * save
 * then restart fw01 and mgmt01
-#### *setting up chrome remote desktop:*
+### *setting up chrome remote desktop:*
 * on mgmt01 run this command:
 * sudo apt install chrome-remote-desktop
-* gotot set up via SSH press begin and then next
+* goto set up via SSH press begin and then next
 * press authorize and then copy the command for linux and run it in the terminal
 * from there you can input the pin
 * after restart mgmt01 and close the tab
 * then open crd and connect to mgmt01
 
 ### **log organization**
-* 
+* go onto log01 and goto this file /etc/rsyslog.conf
+* COMMENT these lines
+<img width="557" alt="Screenshot 2025-02-13 at 4 59 20 PM" src="https://github.com/user-attachments/assets/df99431d-b7ba-4fd6-836a-b2ded3f33600" />
+* then goto to this file /etc/rsyslog.d/03-sec350.conf
+* and replace the contents with this https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+* heres the raw text just in case:
 
+module(load="imudp")
+input(type="imudp" port="514" ruleset="RemoteDevice")
+template(name="DynFile" type="string"
+	string="/var/log/remote-syslog/%HOSTNAME%/%$YEAR%.%$MONTH%.%$DAY%.%PROGRAMNAME%.log"
+)
+ruleset(name="RemoteDevice"){
+	action(type="omfile" dynaFile="DynFile")
+}
 
+* IF THIS DOESN"T WORK DELETE WHERE IT SAYS YEAR MONTH DAY SO LIKE THIS:
+
+module(load="imudp")
+input(type="imudp" port="514" ruleset="RemoteDevice")
+template(name="DynFile" type="string"
+	string="/var/log/remote-syslog/%HOSTNAME%/%PROGRAMNAME%.log"
+)
+ruleset(name="RemoteDevice"){
+	action(type="omfile" dynaFile="DynFile")
+}
+
+* restart rsyslog on log01 and web01
+* on web01 test with this command
+* logger -n 172.16.50.5 -P 514 -t test "TEST"
+
+### **logging authorization events**
+* make sure that your web01 config file looks like this:
+
+user.notice @172.16.50.5
+authpriv.*172.16.50.5
+
+* ssh from rw01 to web01 but make sure you fail the login a few times
+* ssh from mgmt01 to log01 and run ththese commands:
+* cd /var/log/remote-syslog/web01-scott/
+* ls
+* cat sshd.log
+
+### **logging authorization events fw01**
+* run these commands on fw01
+* configure
+* set system host 172.16.50.5 facility authpriv level info
+* commit
+* save
+* then fail logins for fw01 to build logs
+* then on log01 install tree
+* use this guide to get around the error: https://www.tecmint.com/fix-cannot-find-a-valid-baseurl-for-repo/
+* then run yum install tree
+* cat the log using the same commands as before
