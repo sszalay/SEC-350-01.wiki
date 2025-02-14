@@ -12,6 +12,15 @@
 * then add the user to the group "Administrators"
 * reboot wks01
 ### **step 2:**
+* ssh into fw01 from mgmt01 or open fw01
+* run these commands:
+* set nat source rule 30 description "NAT FROM MGMT TO WAN"
+* set nat source rule 30 outbound-interface eth0
+* set nat source rule 30 source address 172.16.150.0/24
+* set nat source rule 30 translation address masquerade
+* set service dns forwarding listen-address 172.16.150.50
+* commit
+* save
 *
 ### **step 3:**
 *
