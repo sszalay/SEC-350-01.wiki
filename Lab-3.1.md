@@ -16,7 +16,7 @@
 * run these commands:
 * set nat source rule 30 description "NAT FROM MGMT TO WAN"
 * set nat source rule 30 outbound-interface eth0
-* set nat source rule 30 source address 172.16.150.0/24
+* set nat source rule 30 source address 172.16.150.0/24  // 172.16.50.0/29
 * set nat source rule 30 translation address masquerade
 * set service dns forwarding listen-address 172.16.150.50
 * commit
