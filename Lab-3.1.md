@@ -1,27 +1,7 @@
 ### **step 1:**
-* make sure that wks01 is cabled to LAN
-* edit the network adapter settings
-* then go into the IPv4 properties and assign these IP's:
-* IP --> 172.16.150.50
-* Netmask --> 255.255.255.0
-* GW --> 172.16.150.2
-* DNS --> 172.16.150.2
-* change the hostname to --> wks01-scott
-* open "lusrmgr.msc"
-* add a new user
-* then add the user to the group "Administrators"
-* reboot wks01
+
 ### **step 2:**
-* ssh into fw01 from mgmt01 or open fw01
-* run these commands:
-* set nat source rule 30 description "NAT FROM MGMT TO WAN"
-* set nat source rule 30 outbound-interface eth0
-* set nat source rule 30 source address 172.16.150.0/24  // 172.16.50.0/29
-* set nat source rule 30 translation address masquerade
-* set service dns forwarding listen-address 172.16.150.50
-* commit
-* save
-*
+
 ### **step 3:**
 *
 ### **step 4:**
@@ -35,5 +15,59 @@
 ### **step 8:**
 *
 
-[fw_configurations.txt](https://github.com/user-attachments/files/18926346/fw_configurations.txt)
-[fw-mgmt_configurations.txt](https://github.com/user-attachments/files/18926347/fw-mgmt_configurations.txt)
+
+### **fw01**
+`set interfaces ethernet eth0 address '10.0.17.165/24'
+set interfaces ethernet eth0 description 'SEC350-WAN'
+set interfaces ethernet eth1 address '172.16.50.2/29'
+set interfaces ethernet eth1 description 'scott.szalay-DMZ'
+set interfaces ethernet eth2 address '172.16.150.2/24'
+set interfaces ethernet eth2 description 'scott.szalay-LAN'
+set nat source rule 10 description 'NAT FROM DMZ to WAN'
+set nat source rule 10 outbound-interface 'eth0'
+set nat source rule 10 source address '172.16.50.0/29'
+set nat source rule 10 translation address 'masquerade'
+set nat source rule 11 description 'NAT FROM LAN TO DMZ'
+set nat source rule 11 outbound-interface 'eth0'
+set nat source rule 11 source address '172.16.150.0/24'
+set nat source rule 11 translation address 'masquerade'
+set nat source rule 30 description 'NAT FROM MGMT TO WAN'
+set nat source rule 30 outbound-interface 'eth0'
+set nat source rule 30 source address '172.16.200.0/28'
+set nat source rule 30 translation address 'masquerade'
+set protocols rip interface eth2
+set protocols rip network '172.16.50.0/29'
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+set service dns forwarding allow-from '172.16.50.0/29'
+set service dns forwarding allow-from '172.16.150.0/24'
+set service dns forwarding listen-address '172.16.50.2'
+set service dns forwarding listen-address '172.16.150.2'
+set service dns forwarding listen-address '172.16.200.2'
+set service dns forwarding system
+set service ssh listen-address '0.0.0.0'
+set system host-name 'fw01-scott.szalay'
+set system name-server '10.0.17.2'
+set system syslog global facility all level 'info'
+set system syslog global facility protocols level 'debug'
+`
+
+### **fw-mgmt01**
+`set interfaces ethernet eth0 address '172.16.150.3/24'
+set interfaces ethernet eth0 description 'sec350-lan'
+set interfaces ethernet eth1 address '172.16.200.2/28'
+set interfaces ethernet eth1 description 'sec350-mgmt'
+set nat source rule 30 description 'MGMT-LAN'
+set nat source rule 30 outbound-interface 'eth0'
+set nat source rule 30 source address '172.16.200.0/28'
+set nat source rule 30 translation address 'masquerade'
+set protocols rip interface eth0
+set protocols rip network '172.16.200.0/28'
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+set service dns forwarding allow-from '172.16.200.0/28'
+set service dns forwarding listen-address '172.16.200.2'
+set service ssh listen-address '0.0.0.0'
+set system host-name 'fw-mgmt01-scott'
+set system name-server '172.16.150.2'
+set system syslog global facility all level 'info'
+set system syslog global facility protocols level 'debug'
+`
