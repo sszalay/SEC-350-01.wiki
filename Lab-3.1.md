@@ -34,3 +34,6 @@
 *
 ### **step 8:**
 *
+
+[fw_configurations.txt](https://github.com/user-attachments/files/18926346/fw_configurations.txt)
+[fw-mgmt_configurations.txt](https://github.com/user-attachments/files/18926347/fw-mgmt_configurations.txt)
