@@ -16,8 +16,8 @@
 *
 
 
-### **fw01**
-`
+### **fw01 configurations**
+```
 set interfaces ethernet eth0 address '10.0.17.165/24'
 set interfaces ethernet eth0 description 'SEC350-WAN'
 set interfaces ethernet eth1 address '172.16.50.2/29'
@@ -50,11 +50,12 @@ set system host-name 'fw01-scott.szalay'
 set system name-server '10.0.17.2'
 set system syslog global facility all level 'info'
 set system syslog global facility protocols level 'debug'
+```
 
-`
 
-### **fw-mgmt01**
-`set interfaces ethernet eth0 address '172.16.150.3/24'
+### **fw-mgmt01 configurations**
+```
+set interfaces ethernet eth0 address '172.16.150.3/24'
 set interfaces ethernet eth0 description 'sec350-lan'
 set interfaces ethernet eth1 address '172.16.200.2/28'
 set interfaces ethernet eth1 description 'sec350-mgmt'
@@ -72,4 +73,4 @@ set system host-name 'fw-mgmt01-scott'
 set system name-server '172.16.150.2'
 set system syslog global facility all level 'info'
 set system syslog global facility protocols level 'debug'
-`
+```
