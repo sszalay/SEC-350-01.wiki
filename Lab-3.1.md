@@ -14,7 +14,23 @@ save
 ```
 * I have yet to get the deliverable for this part as wks01 isn't able to connect to the network
 ### **step 3:**
-*
+* make sure that fw-mgmt01 is cabled to LAN and MGMT
+* these were the commands I ran on fw-mgmt01 for this part:
+```
+configure
+set system host-name fw-mgmt01-scott
+set interfaces ethernet eth0 description SEC350-LAN
+set interfaces ethernet eth1 description SEC350-MGMT
+set interfaces ethernet eth0 address 172.16.150.3/24
+set interfaces ethernet eth1 address 172.16.200.2/28
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+set system name-server 172.16.150.2
+set service dns forwarding listen-address 172.16.200.2
+set service dns forwarding allow-from 172.16.200.0/28
+set service dns forwarding system
+commit
+save
+```
 ### **step 4:**
 *
 ### **step 5:**
