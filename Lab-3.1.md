@@ -1,6 +1,7 @@
 ### **step 1:**
 * standard set up for wks01
-* however it is not connected to the network somehow
+* MAKE SURE THE ADAPTER SETTINGS ARE THE SAME
+* i had the GW address set to `176.16.150.2` when it should be `172.16.150.2` 
 ### **step 2:**
 * these are the commands i ran for this part
 ```
@@ -12,7 +13,6 @@ set nat source rule 30 translation address masquerade
 commit
 save
 ```
-* I have yet to get the deliverable for this part as wks01 isn't able to connect to the network
 ### **step 3:**
 * make sure that fw-mgmt01 is cabled to LAN and MGMT
 * these were the commands I ran on fw-mgmt01 for this part:
