@@ -51,7 +51,31 @@ save
 ```
 * after I was able to ping champlain on mgmt02
 ### **step 6:**
-*
+* the setup on wazuh went as follows:
+```
+sudo adduser scott sudo
+sudo passwd scott
+sudo adduser scott sudo
+sudo hostnamectl set-hostname wazuh-scott
+```
+* then i edited this file: `/etc/netplan/00-installer-config.yaml`
+* this is how the config looks:
+```
+network:
+  ethernets:
+    ens160:
+     dhcp4: false
+     addresses:
+     - 172.16.200.10/28
+     nameservers:
+       addresses: [172.16.200.2]
+     routes:
+       - to: default
+       - via: 172.16.200.2
+  version: 2
+```
+* then I ran: `sudo netplan apply`
+* and I was able to ping google and curl my web server
 ### **step 7:**
 *
 ### **step 8:**
