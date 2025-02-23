@@ -1,7 +1,18 @@
 ### **step 1:**
-
+* standard set up for wks01
+* however it is not connected to the network somehow
 ### **step 2:**
-
+* these are the commands i ran for this part
+```
+configure
+set nat source rule 30 description "NAT from MGMT to WAN"
+set nat source rule 30 outbound-interface eth0
+set nat source rule 30 source address 172.16.200.0/28
+set nat source rule 30 translation address masquerade
+commit
+save
+```
+* I have yet to get the deliverable for this part as wks01 isn't able to connect to the network
 ### **step 3:**
 *
 ### **step 4:**
