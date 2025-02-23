@@ -77,10 +77,20 @@ network:
 * then I ran: `sudo netplan apply`
 * and I was able to ping google and curl my web server
 ### **step 7:**
-*
+* to remove the rsyslog drop-in configurations on web01 I ran these commands:
+```
+cd /etc/rsyslog.d
+sudo mv sec350.conf sec350.conf.old
+sudo mv sec350-client.conf sec350-client.conf.old
+```
+* then back on fw01 I ran these commands to remove logging config:
+```
+configure
+delete system syslog host 172.16.50.5 facility authpriv level info
+commit
+save
+```
 ### **step 8:**
-*
-
 
 ### **fw01 configurations**
 ```
