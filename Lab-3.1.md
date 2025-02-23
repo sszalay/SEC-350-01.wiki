@@ -32,9 +32,24 @@ commit
 save
 ```
 ### **step 4:**
-*
+* another standard setup this time on mgmt02
+* this one went smoothly
 ### **step 5:**
-*
+* to set up RIP i ran these commands on fw01:
+```
+set protocols rip interface eth2
+set protocols rip network 172.16.50.0/29
+commit
+save
+```
+* and these commands on fw-mgmt01:
+```
+set protocols rip interface eth0
+set protocols rip network 172.16.200.0/28
+commit
+save
+```
+* after I was able to ping champlain on mgmt02
 ### **step 6:**
 *
 ### **step 7:**
