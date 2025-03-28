@@ -2,11 +2,11 @@
 set interfaces ethernet eth0 address '10.0.17.110/24'
 set interfaces ethernet eth0 description 'SEC350-01-WAN'
 set interfaces ethernet eth1 address '172.16.50.2/29'
-set interfaces ethernet eth1 description 'HERMIONE-DMZ'
+set interfaces ethernet eth1 description 'SCOTT-DMZ'
 set interfaces ethernet eth2 address '172.16.150.2/24'
-set interfaces ethernet eth2 description 'HERMIONE-LAN'
+set interfaces ethernet eth2 description 'SCOTT-LAN'
 
-set system host-name 'fw01-hermione'
+set system host-name 'fw01-scott'
 set system name-server '10.0.17.2'
 
 set protocols rip interface eth2
