@@ -1,3 +1,4 @@
+```
 set interfaces ethernet eth0 address '10.0.17.110/24'
 set interfaces ethernet eth0 description 'SEC350-01-WAN'
 set interfaces ethernet eth1 address '172.16.50.2/29'
@@ -75,3 +76,4 @@ set firewall name WAN-to-LAN default-action 'drop'
 set firewall name WAN-to-LAN enable-default-log
 set firewall name WAN-to-LAN rule 1 action 'accept'
 set firewall name WAN-to-LAN rule 1 state established 'enable'
+```
