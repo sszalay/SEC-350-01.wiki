@@ -93,6 +93,7 @@ set firewall name WAN-to-LAN rule 1 state established 'enable'
 ```
 
 ## commands to make an rsa keypair in powershell
+*remember to replace the file path and the password*
 ```
 $cert = New-SelfSignedCertificate -Type Custom -KeyAlgorithm RSA -KeyLength 2048 -CertStoreLocation Cert:\CurrentUser\My -Subject "CN=MyRSAKey"
 Export-PfxCertificate -Cert $cert -FilePath "C:\path\to\save\MyRSAKey.pfx" -Password (ConvertTo-SecureString -String "your_password" -Force -AsPlainText)
